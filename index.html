@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Hormones - GCSE Biology Interactive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f0;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .auxin-dot {
+            transition: all 0.8s ease-in-out;
+        }
+
+        .shoot-path {
+            transition: d 0.8s ease-in-out;
+        }
+
+        .highlight-green { color: #059669; }
+        .bg-plant { background-color: #ecfdf5; }
+        
+        .ethene-point {
+            transition: r 0.2s ease;
+            cursor: pointer;
+        }
+        .ethene-point:hover { r: 6; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto space-y-8 pb-12">
+        <!-- Header & Objectives -->
+        <header class="glass-card p-8 bg-emerald-700 text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h1 class="text-4xl font-bold mb-4">The Plant Hormones</h1>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-3 py-1 bg-emerald-600 rounded-full text-sm border border-emerald-400">Auxins</span>
+                    <span class="px-3 py-1 bg-emerald-600 rounded-full text-sm border border-emerald-400">Phototropism</span>
+                    <span class="px-3 py-1 bg-emerald-600 rounded-full text-sm border border-emerald-400">Gravitropism</span>
+                    <span class="px-3 py-1 bg-emerald-600 rounded-full text-sm border border-emerald-400">Ethene</span>
+                    <span class="px-3 py-1 bg-emerald-600 rounded-full text-sm border border-emerald-400">Gibberellins</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 bg-emerald-800/50 p-4 rounded-lg">
+                    <div>
+                        <h2 class="font-bold text-emerald-200 uppercase text-xs tracking-widest mb-2">Learning Objectives</h2>
+                        <ul class="text-sm space-y-1 opacity-90">
+                            <li>• Describe the effect of plant hormones.</li>
+                            <li>• Describe the uses of plant hormones.</li>
+                            <li>• Investigate the effect of light on newly germinated seedlings.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative SVG Leaf -->
+            <svg class="absolute right-[-50px] top-[-20px] w-64 h-64 opacity-10 rotate-12" viewBox="0 0 100 100">
+                <path fill="currentColor" d="M50 0 C70 30 100 50 50 100 C0 50 30 30 50 0" />
+            </svg>
+        </header>
+
+        <!-- Matching Task: Tropism Fundamentals -->
+        <section class="grid md:grid-cols-1 gap-6">
+            <div class="glass-card p-6 border-2 border-emerald-100">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="p-2 bg-emerald-100 rounded-lg">🌱</span> Tropism Fundamentals: Matching Task
+                </h3>
+                <p class="text-gray-700 mb-6">Plants respond to different stimuli via tropisms. Match the description to the correct biological term.</p>
+                
+                <div class="space-y-4">
+                    <!-- Matching Item 1 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <span class="flex-1 text-gray-700 font-medium">1. Plant grows <strong>towards</strong> a stimulus.</span>
+                        <select id="match1" class="w-full md:w-72 p-2 rounded border border-gray-300 focus:ring-emerald-500">
+                            <option value="">Select term...</option>
+                            <option value="pos">Positive Tropism</option>
+                            <option value="neg">Negative Tropism</option>
+                            <option value="photo">Phototropism</option>
+                            <option value="geo">Geotropism (Gravitropism)</option>
+                        </select>
+                    </div>
+                    <!-- Matching Item 2 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <span class="flex-1 text-gray-700 font-medium">2. Plant grows <strong>away</strong> from a stimulus.</span>
+                        <select id="match2" class="w-full md:w-72 p-2 rounded border border-gray-300 focus:ring-emerald-500">
+                            <option value="">Select term...</option>
+                            <option value="pos">Positive Tropism</option>
+                            <option value="neg">Negative Tropism</option>
+                            <option value="photo">Phototropism</option>
+                            <option value="geo">Geotropism (Gravitropism)</option>
+                        </select>
+                    </div>
+                    <!-- Matching Item 3 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <span class="flex-1 text-gray-700 font-medium">3. A growth response to <strong>light</strong>.</span>
+                        <select id="match3" class="w-full md:w-72 p-2 rounded border border-gray-300 focus:ring-emerald-500">
+                            <option value="">Select term...</option>
+                            <option value="pos">Positive Tropism</option>
+                            <option value="neg">Negative Tropism</option>
+                            <option value="photo">Phototropism</option>
+                            <option value="geo">Geotropism (Gravitropism)</option>
+                        </select>
+                    </div>
+                    <!-- Matching Item 4 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <span class="flex-1 text-gray-700 font-medium">4. A growth response to <strong>gravity</strong>.</span>
+                        <select id="match4" class="w-full md:w-72 p-2 rounded border border-gray-300 focus:ring-emerald-500">
+                            <option value="">Select term...</option>
+                            <option value="pos">Positive Tropism</option>
+                            <option value="neg">Negative Tropism</option>
+                            <option value="photo">Phototropism</option>
+                            <option value="geo">Geotropism (Gravitropism)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col items-center">
+                    <button onclick="markTropismMatching()" class="px-8 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 transition shadow-md">Check Matches</button>
+                    <div id="fb-match" class="mt-4 hidden p-4 rounded-lg w-full text-center font-medium"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Phototropism Demo & Geotropism Logic -->
+        <section class="glass-card p-8">
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="flex-1 space-y-4">
+                    <h3 class="text-2xl font-bold">Simulation: Phototropism</h3>
+                    <p class="text-gray-600 italic text-sm">"High levels of auxin make shoots grow quickly but inhibit the growth of root cells."</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <h4 class="font-bold text-emerald-800 text-sm uppercase mb-2">Phototropism Logic (Shoots)</h4>
+                            <p class="text-sm text-gray-700">When one side is lit, auxin diffuses away from light to the <strong>shaded side</strong>. Cells on the shaded side elongate faster, causing the shoot to bend towards the light.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 pt-4 justify-center">
+                        <button onclick="updateAuxin('top')" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-emerald-50 focus:ring-2 focus:ring-emerald-500 shadow-sm transition">Light Above</button>
+                        <button onclick="updateAuxin('right')" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-emerald-50 focus:ring-2 focus:ring-emerald-500 shadow-sm transition">Light Right</button>
+                    </div>
+
+                    <div id="explanation-box" class="p-4 bg-emerald-50 text-emerald-800 rounded-lg text-sm border border-emerald-100 font-medium text-center">
+                        Select a light source to observe auxin redistribution.
+                    </div>
+                </div>
+
+                <div class="w-full md:w-96 h-96 bg-white rounded-2xl border-2 border-gray-100 flex items-center justify-center relative overflow-hidden shadow-inner">
+                    <div id="sun" class="absolute transition-all duration-700 w-12 h-12 bg-yellow-400 rounded-full shadow-[0_0_20px_rgba(250,204,21,0.5)] flex items-center justify-center text-xl" style="top: 20px; left: 170px;">☀️</div>
+                    <svg width="200" height="300" viewBox="0 0 200 300">
+                        <rect x="0" y="250" width="200" height="50" fill="#78350f" />
+                        <path id="stem" d="M100,250 Q100,150 100,50" stroke="#10b981" stroke-width="20" fill="none" stroke-linecap="round" class="transition-all duration-1000" />
+                        <circle id="tip" cx="100" cy="50" r="12" fill="#059669" class="transition-all duration-1000" />
+                        <g id="auxin-group"></g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Gravitropism Simulation -->
+        <section class="glass-card p-8 border-l-8 border-amber-500">
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="flex-1 space-y-4">
+                    <h3 class="text-2xl font-bold">Simulation: Gravitropism</h3>
+                    <p class="text-gray-600 italic text-sm">"In roots, high auxin levels inhibit growth. In shoots, they stimulate growth."</p>
+                    
+                    <div class="p-4 bg-stone-50 rounded-xl border border-stone-200">
+                        <h4 class="font-bold text-stone-800 text-sm uppercase mb-2">Gravity Effect</h4>
+                        <p class="text-sm text-gray-700">When a plant is placed horizontally, gravity causes auxin to settle on the <strong>lower side</strong> of both the root and the shoot. Because auxin acts differently in each tissue, the plant curves in two directions.</p>
+                    </div>
+
+                    <div class="flex gap-4 pt-4 justify-center">
+                        <button onclick="simulateGravity('upright')" id="btn-upright" class="px-4 py-2 bg-emerald-600 text-white rounded-lg shadow-sm transition hover:bg-emerald-700">Upright</button>
+                        <button onclick="simulateGravity('horizontal')" id="btn-horizontal" class="px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm transition hover:bg-emerald-50">Horizontal</button>
+                    </div>
+
+                    <div id="gravity-explanation" class="p-4 bg-stone-100 text-stone-800 rounded-lg text-sm border border-stone-200 font-medium text-center">
+                        The plant is growing normally. Gravity is acting vertically.
+                    </div>
+                </div>
+
+                <div class="w-full md:w-96 h-96 bg-white rounded-2xl border-2 border-gray-100 flex items-center justify-center relative overflow-hidden shadow-inner">
+                    <div class="absolute bottom-4 right-4 text-xs font-bold text-stone-400 flex flex-col items-center">
+                        <span>GRAVITY</span>
+                        <span class="text-xl">⬇️</span>
+                    </div>
+                    <svg id="gravity-svg" width="300" height="300" viewBox="0 0 200 200">
+                        <!-- Background soil line -->
+                        <line x1="0" y1="180" x2="200" y2="180" stroke="#d6d3d1" stroke-width="2" />
+                        
+                        <!-- Seed -->
+                        <g id="plant-container" transform="translate(100, 100)" class="transition-all duration-1000">
+                            <ellipse cx="0" cy="0" rx="8" ry="12" fill="#78350f" />
+                            
+                            <!-- Shoot -->
+                            <path id="grav-shoot" d="M0,-10 L0,-70" stroke="#10b981" stroke-width="12" fill="none" stroke-linecap="round" class="transition-all duration-1000" />
+                            
+                            <!-- Root -->
+                            <path id="grav-root" d="M0,10 L0,70" stroke="#a8a29e" stroke-width="10" fill="none" stroke-linecap="round" class="transition-all duration-1000" />
+                            
+                            <!-- Auxin Dots for Gravitropism -->
+                            <g id="grav-auxin-group"></g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Questions Part 1 -->
+        <section class="glass-card p-8 bg-emerald-50/50 border-2 border-emerald-200">
+            <h3 class="text-2xl font-bold mb-6 text-emerald-900 flex items-center gap-2">
+                <span class="p-2 bg-emerald-200 rounded-lg">✔️</span> Progress Check: Tropisms
+            </h3>
+            
+            <div class="space-y-8">
+                <!-- Question 1: Bean Roots -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">1. Roots grow downwards in the dark. Give one reason for this growth response.</p>
+                    <input type="text" id="ans1" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-emerald-500 mb-4" placeholder="Your answer...">
+                    <button onclick="markQuestion(1)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Submit</button>
+                    <div id="fb1" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Question 2: Shoot Prediction -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <p class="font-bold text-gray-800 mb-2 text-lg">2. Predict the direction of growth of a bean shoot if a light is placed directly above it.</p>
+                    <p class="text-sm text-gray-600 mb-4 italic">Give one reason for your prediction.</p>
+                    <textarea id="ans2" rows="2" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-emerald-500 mb-4" placeholder="Your answer..."></textarea>
+                    <button onclick="markQuestion(2)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Submit</button>
+                    <div id="fb2" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Darwin's Experiments -->
+        <section class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-6">Darwin's 1880 Experiments</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Experiment A -->
+                <div class="p-4 border rounded-xl hover:shadow-lg transition">
+                    <h4 class="font-bold text-center mb-4">Experiment A</h4>
+                    <div class="h-32 bg-gray-50 rounded mb-4 flex items-center justify-center text-4xl">🌱 ➡️ 🌤️</div>
+                    <p class="text-xs text-gray-600 mb-1 font-bold">CONDITION:</p>
+                    <p class="text-sm font-medium">Young grass shoot, light from side.</p>
+                    <p class="text-xs text-emerald-600 mt-3 font-bold">RESULT:</p>
+                    <p class="text-sm">Bends towards light.</p>
+                </div>
+                <!-- Experiment B -->
+                <div class="p-4 border rounded-xl hover:shadow-lg transition">
+                    <h4 class="font-bold text-center mb-4">Experiment B</h4>
+                    <div class="h-32 bg-gray-50 rounded mb-4 flex items-center justify-center relative">
+                        <span class="text-4xl">🌱</span>
+                        <div class="absolute top-8 w-6 h-6 bg-black rounded-full opacity-80"></div>
+                        <span class="absolute right-4 text-2xl opacity-50">🌤️</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-1 font-bold">CONDITION:</p>
+                    <p class="text-sm font-medium">Tip covered with light-proof cover.</p>
+                    <p class="text-xs text-emerald-600 mt-3 font-bold">RESULT:</p>
+                    <p class="text-sm">Grows straight up (No detection).</p>
+                </div>
+                <!-- Experiment C -->
+                <div class="p-4 border rounded-xl hover:shadow-lg transition">
+                    <h4 class="font-bold text-center mb-4">Experiment C</h4>
+                    <div class="h-32 bg-gray-50 rounded mb-4 flex items-center justify-center">
+                        <div class="w-4 h-16 bg-green-200 rounded-b"></div>
+                        <span class="absolute right-4 text-2xl opacity-50">🌤️</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-1 font-bold">CONDITION:</p>
+                    <p class="text-sm font-medium">Tip of shoot cut off.</p>
+                    <p class="text-xs text-emerald-600 mt-3 font-bold">RESULT:</p>
+                    <p class="text-sm">No growth, no bending.</p>
+                </div>
+            </div>
+            <div class="mt-6 p-4 bg-blue-50 text-blue-800 rounded-lg text-sm flex gap-3 border border-blue-100">
+                <span class="text-xl">🎓</span>
+                <p><strong>Conclusion:</strong> These experiments proved that <strong>auxins are produced at the tip</strong> and move down the stem to affect growth. If the tip is removed or shielded from light, the tropism fails.</p>
+            </div>
+        </section>
+
+        <!-- Bean Root Investigation (Figure 7) -->
+        <section class="glass-card p-8 border-l-8 border-stone-400">
+            <h3 class="text-2xl font-bold mb-4">Investigation: Geotropism in Roots</h3>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="flex-1 space-y-4">
+                    <p class="text-gray-700">A student grew three bean seeds until roots were 1cm long, then fixed them vertically in the dark with roots pointing in different directions.</p>
+                    <div class="p-4 bg-stone-50 rounded-lg text-sm italic">
+                        <strong>Results after 2 days:</strong> All roots, regardless of their starting orientation, bent to grow <strong>downwards</strong> towards gravity.
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm font-bold">Why grow downwards?</p>
+                        <ul class="text-sm list-disc pl-5 text-gray-600 space-y-1">
+                            <li>To anchor the plant firmly in the soil.</li>
+                            <li>To reach water and mineral ions deeper in the ground.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="w-full md:w-64 h-64 bg-stone-100 rounded-xl flex items-center justify-center p-4 border shadow-inner">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="2,2" />
+                        <!-- Bean Seeds -->
+                        <g transform="translate(30, 30)">
+                            <ellipse cx="0" cy="0" rx="5" ry="3" fill="#78350f" />
+                            <path d="M0,0 Q10,0 10,20" stroke="#a8a29e" stroke-width="2" fill="none" />
+                        </g>
+                        <g transform="translate(70, 40)">
+                            <ellipse cx="0" cy="0" rx="5" ry="3" fill="#78350f" />
+                            <path d="M0,0 Q-10,0 -10,20" stroke="#a8a29e" stroke-width="2" fill="none" />
+                        </g>
+                        <g transform="translate(50, 70)">
+                            <ellipse cx="0" cy="0" rx="5" ry="3" fill="#78350f" />
+                            <path d="M0,0 Q0,5 0,15" stroke="#a8a29e" stroke-width="2" fill="none" />
+                        </g>
+                        <text x="50" y="95" text-anchor="middle" font-size="6" fill="#78350f">Roots bend down</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Progress Check on Geotropism Investigation -->
+        <section class="glass-card p-8 bg-stone-50 border-2 border-stone-200">
+            <h3 class="text-2xl font-bold mb-6 text-stone-900 flex items-center gap-2">
+                <span class="p-2 bg-stone-200 rounded-lg">🧬</span> Progress Check: Geotropism Investigation
+            </h3>
+            
+            <div class="space-y-8">
+                <!-- Question 1: Prediction -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-stone-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">1. Predict the direction of growth for the seedlings after two days</p>
+                    <select id="ans-g1" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-stone-500 mb-4 text-sm">
+                        <option value="">Select your prediction...</option>
+                        <option value="up">They all grow upwards</option>
+                        <option value="down">They all grow downwards</option>
+                        <option value="straight">They all grow straight out horizontally</option>
+                        <option value="random">They grow in different random directions</option>
+                    </select>
+                    <button onclick="markGeoQuestion(1)" class="px-6 py-2 bg-stone-700 text-white rounded hover:bg-stone-800 transition">Submit Prediction</button>
+                    <div id="fb-g1" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Question 2: Reason -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-stone-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">2. Give a reason for the growth response observed in these roots.</p>
+                    <input type="text" id="ans-g2" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-stone-500 mb-4" placeholder="Mention the stimulus or the hormone...">
+                    <button onclick="markGeoQuestion(2)" class="px-6 py-2 bg-stone-700 text-white rounded hover:bg-stone-800 transition">Submit Reason</button>
+                    <div id="fb-g2" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Question 3: Advantage -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-stone-100">
+                    <p class="font-bold text-gray-800 mb-2 text-lg">3. Explain why it is an advantage for a plant for its roots to grow downwards into the soil.</p>
+                    <textarea id="ans-g3" rows="3" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-stone-500 mb-4" placeholder="Provide two biological advantages..."></textarea>
+                    <button onclick="markGeoQuestion(3)" class="px-6 py-2 bg-stone-700 text-white rounded hover:bg-stone-800 transition">Check Answer</button>
+                    <div id="fb-g3" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Required Practical Table & Evaluation -->
+        <section class="glass-card p-8 bg-white">
+            <h3 class="text-2xl font-bold mb-4">Required Practical: Light & Seedlings</h3>
+            <p class="text-gray-600 mb-6 italic">Investigating the effect of light intensity on the growth of newly germinated seedlings.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-left">
+                            <th class="p-3 border">Environment</th>
+                            <th class="p-3 border">Seedling 1 (mm)</th>
+                            <th class="p-3 border">Seedling 2 (mm)</th>
+                            <th class="p-3 border">Seedling 3 (mm)</th>
+                            <th class="p-3 border bg-emerald-100">Mean (mm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-3 border font-bold">Full Light</td>
+                            <td class="p-3 border"><input type="number" id="l1" value="25" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td class="p-3 border"><input type="number" id="l2" value="28" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td class="p-3 border"><input type="number" id="l3" value="27" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td id="mean-light" class="p-3 border font-bold text-emerald-700">26.7</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border font-bold">No Light</td>
+                            <td class="p-3 border"><input type="number" id="d1" value="11" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td class="p-3 border"><input type="number" id="d2" value="12" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td class="p-3 border"><input type="number" id="d3" value="9" class="w-full bg-transparent border-none focus:ring-0" oninput="calcMean()"></td>
+                            <td id="mean-dark" class="p-3 border font-bold text-emerald-700">10.7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+                <div class="p-5 border rounded-xl bg-orange-50 border-orange-100">
+                    <h5 class="font-bold mb-3 text-orange-900">Practical Evaluation Questions</h5>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-xs font-bold text-orange-700 uppercase">Precision & Accuracy</p>
+                            <p class="text-sm">Use a <span class="font-bold">millimeter ruler</span> for precision. To improve accuracy, <span class="font-bold">repeat</span> the experiment and calculate a mean.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-orange-700 uppercase">Why use multiple seedlings?</p>
+                            <p class="text-sm">Because individual seedlings may grow at different rates due to <span class="font-bold">genetic variation</span> or health. A mean reduces the impact of <span class="font-bold">anomalies</span>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 border rounded-xl bg-blue-50 border-blue-100">
+                    <h5 class="font-bold mb-3 text-blue-900">Analysis Summary</h5>
+                    <p class="text-sm text-gray-700">In full sunlight, growth is more compact but controlled. In darkness, seedlings undergo <span class="italic">etiolation</span>—they grow very tall and yellow, trying to reach a light source before their energy reserves (glucose) run out.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practical Knowledge Check Section -->
+        <section class="glass-card p-8 bg-orange-50/50 border-2 border-orange-200">
+            <h3 class="text-2xl font-bold mb-6 text-orange-900 flex items-center gap-2">
+                <span class="p-2 bg-orange-200 rounded-lg">🔍</span> Practical Knowledge Check
+            </h3>
+            
+            <div class="space-y-8">
+                <!-- Q-1: Variables -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-orange-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">1. Identify the variables for this investigation:</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-orange-600 mb-1">Independent</label>
+                            <input type="text" id="ans-rp1-i" class="w-full p-2 border rounded" placeholder="What you change...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-orange-600 mb-1">Dependent</label>
+                            <input type="text" id="ans-rp1-d" class="w-full p-2 border rounded" placeholder="What you measure...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-orange-600 mb-1">Control</label>
+                            <input type="text" id="ans-rp1-c" class="w-full p-2 border rounded" placeholder="What stays same...">
+                        </div>
+                    </div>
+                    <button onclick="markRPQuestion(1)" class="mt-4 px-6 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 transition">Submit Variables</button>
+                    <div id="fb-rp1" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Q-2: seedling count -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-orange-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">2. Explain why you used more than one seedling in each environment.</p>
+                    <textarea id="ans-rp2" rows="2" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-orange-500 mb-4" placeholder="Your answer..."></textarea>
+                    <button onclick="markRPQuestion(2)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Submit</button>
+                    <div id="fb-rp2" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Q-3: improvements -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-stone-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">3. How could you improve the Precision and the Accuracy of your measurements?</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-orange-600 mb-1">Precision</label>
+                            <input type="text" id="ans-rp3-p" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-orange-600 mb-1">Accuracy</label>
+                            <input type="text" id="ans-rp3-a" class="w-full p-2 border rounded">
+                        </div>
+                    </div>
+                    <button onclick="markRPQuestion(3)" class="mt-4 px-6 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 transition">Submit</button>
+                    <div id="fb-rp3" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Q-4: scientific reason for bending -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-orange-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">4. Look at the seedling in Figure 1 (side-light). Explain the scientific reason for this growth.</p>
+                    <textarea id="ans-rp4" rows="3" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-orange-500 mb-4" placeholder="Mention auxin and cell elongation..."></textarea>
+                    <button onclick="markRPQuestion(4)" class="px-6 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 transition">Submit</button>
+                    <div id="fb-rp4" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hormone Uses & Ethene Graph -->
+        <section class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-6">Commercial Uses of Plant Hormones <span class="text-sm font-normal text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full ml-2">Higher Tier Focus</span></h3>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Ethene Graph -->
+                <div class="p-6 bg-white border border-gray-200 rounded-2xl">
+                    <h4 class="font-bold text-gray-800 mb-4 flex justify-between items-center">
+                        Ethene vs. Ripeness
+                    </h4>
+                    <div class="h-48 relative border-l-2 border-b-2 border-gray-300 ml-8 mb-8">
+                        <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                            <!-- Axis Labels -->
+                            <text x="-10" y="50" transform="rotate(-90 -10 50)" font-size="6" text-anchor="middle">Concentration</text>
+                            <text x="50" y="115" font-size="6" text-anchor="middle">Stage of Ripeness (1-5)</text>
+                            
+                            <!-- Data Line -->
+                            <path d="M10,80 L30,20 L50,10 L70,30 L90,50" fill="none" stroke="#f97316" stroke-width="2" />
+                            <!-- Points -->
+                            <circle class="ethene-point" cx="10" cy="80" r="4" fill="#f97316" title="Stage 1" />
+                            <circle class="ethene-point" cx="30" cy="20" r="4" fill="#f97316" title="Stage 2" />
+                            <circle class="ethene-point" cx="50" cy="10" r="4" fill="#f97316" title="Stage 3 (Peak)" />
+                            <circle class="ethene-point" cx="70" cy="30" r="4" fill="#f97316" title="Stage 4" />
+                            <circle class="ethene-point" cx="90" cy="50" r="4" fill="#f97316" title="Stage 5" />
+                        </svg>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4 italic">Observation: Ethene levels peak at <strong>Stage 3</strong> of ripeness. Scientists use this to control fruit transport.</p>
+                </div>
+
+                <!-- Gibberellins Context -->
+                <div class="p-6 bg-purple-50 border border-purple-100 rounded-2xl">
+                    <h4 class="font-bold text-purple-900 mb-3">Gibberellins Case Study</h4>
+                    <p class="text-sm text-gray-700 mb-4">Farmers in <strong>cold climates</strong> soak cotton plant seeds in gibberellins before planting.</p>
+                    <div class="p-3 bg-white/80 rounded-lg border border-purple-200">
+                        <p class="text-sm font-bold text-purple-800 uppercase text-xs">Advantage:</p>
+                        <p class="text-sm italic">"Seeds germinate sooner, so the growing season is longer and the crop yield is higher."</p>
+                    </div>
+                    <ul class="text-xs mt-4 space-y-1 text-gray-600">
+                        <li>• End seed dormancy</li>
+                        <li>• Promote flowering</li>
+                        <li>• Increase fruit size (e.g. grapes)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                    <h4 class="text-emerald-800 font-bold text-lg mb-3">Auxin Applications</h4>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">✂️ <div><span class="font-bold">Weed Killers:</span> Selective herbicides that affect broad-leaved weeds by making them grow too fast.</div></li>
+                        <li class="flex items-start gap-2">🧪 <div><span class="font-bold">Rooting Powder:</span> Enables plant cuttings to grow roots quickly—vital for clones.</div></li>
+                        <li class="flex items-start gap-2">🧫 <div><span class="font-bold">Tissue Culture:</span> Used in laboratories to stimulate rapid cell division in small samples.</div></li>
+                    </ul>
+                </div>
+                <div class="p-6 bg-orange-50 border border-orange-100 rounded-2xl">
+                    <h4 class="text-orange-800 font-bold text-lg mb-3">Ethene Applications</h4>
+                    <p class="text-sm text-gray-700">In the food industry, ethene is used to control fruit ripening during storage and transport.</p>
+                    <div class="mt-3 p-3 bg-white/80 rounded-lg text-sm text-gray-600">
+                        Fruit is picked <span class="font-bold">unripe</span> (firm/easy to ship), then exposed to ethene gas just before reaching the supermarket to ensure perfect ripeness.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Questions Part 2 (Commercial/Data) -->
+        <section class="glass-card p-8 bg-emerald-50/50 border-2 border-emerald-200">
+            <h3 class="text-2xl font-bold mb-6 text-emerald-900 flex items-center gap-2">
+                <span class="p-2 bg-emerald-200 rounded-lg">📊</span> Progress Check: Applications & Data
+            </h3>
+            
+            <div class="space-y-8">
+                <!-- Question 3: Ethene Graph -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">3. Referring to the Ethene Graph, at which stage of ripeness is there most ethene?</p>
+                    <div class="grid grid-cols-5 gap-2 mb-4">
+                        <button onclick="setStage(1)" id="btn-s1" class="stage-btn p-2 border rounded hover:bg-emerald-50">Stage 1</button>
+                        <button onclick="setStage(2)" id="btn-s2" class="stage-btn p-2 border rounded hover:bg-emerald-50">Stage 2</button>
+                        <button onclick="setStage(3)" id="btn-s3" class="stage-btn p-2 border rounded hover:bg-emerald-50">Stage 3</button>
+                        <button onclick="setStage(4)" id="btn-s4" class="stage-btn p-2 border rounded hover:bg-emerald-50">Stage 4</button>
+                        <button onclick="setStage(5)" id="btn-s5" class="stage-btn p-2 border rounded hover:bg-emerald-50">Stage 5</button>
+                    </div>
+                    <button onclick="markQuestion(3)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Check Answer</button>
+                    <div id="fb3" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Question 4: Anomaly Check -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">4. Suggest how scientists can find out if the result for Stage 1 (Ethene) was an anomaly.</p>
+                    <input type="text" id="ans4" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-emerald-500 mb-4" placeholder="Your answer...">
+                    <button onclick="markQuestion(4)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Submit</button>
+                    <div id="fb4" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+
+                <!-- Question 5: Gibberellins -->
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <p class="font-bold text-gray-800 mb-4 text-lg">5. Suggest an advantage of soaking cotton seeds in a gibberellin solution in cold climates.</p>
+                    <input type="text" id="ans5" class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-emerald-500 mb-4" placeholder="Your answer...">
+                    <button onclick="markQuestion(5)" class="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition">Submit</button>
+                    <div id="fb5" class="mt-4 hidden p-4 rounded text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Branding/Footer -->
+        <div class="mt-8 pt-6 border-t border-emerald-200 flex flex-col md:flex-row justify-between items-center text-xs opacity-60 gap-4">
+            <span>© 2026 Biology Learning Resources - GCSE Biology (Triple)</span>
+            <span class="font-bold text-emerald-700 uppercase tracking-widest">Control & Coordination</span>
+        </div>
+    </div>
+
+    <script>
+        let selectedStage = null;
+
+        // Init Auxin Dots for Phototropism
+        const auxinGroup = document.getElementById('auxin-group');
+        for(let i=0; i<40; i++) {
+            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot.setAttribute("r", "2.2");
+            dot.setAttribute("fill", "#ec4899");
+            dot.setAttribute("class", "auxin-dot opacity-90");
+            auxinGroup.appendChild(dot);
+        }
+
+        // Init Auxin Dots for Gravitropism
+        const gravAuxinGroup = document.getElementById('grav-auxin-group');
+        for(let i=0; i<30; i++) {
+            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot.setAttribute("r", "1.5");
+            dot.setAttribute("fill", "#ec4899");
+            dot.setAttribute("class", "grav-auxin-dot opacity-80 transition-all duration-1000");
+            gravAuxinGroup.appendChild(dot);
+        }
+
+        function updateAuxin(mode) {
+            const sun = document.getElementById('sun');
+            const stem = document.getElementById('stem');
+            const tip = document.getElementById('tip');
+            const dots = document.querySelectorAll('.auxin-dot');
+            const exp = document.getElementById('explanation-box');
+
+            if (mode === 'top') {
+                sun.style.left = '170px';
+                sun.style.top = '20px';
+                stem.setAttribute('d', 'M100,250 Q100,150 100,50');
+                tip.setAttribute('cx', '100');
+                tip.setAttribute('cy', '50');
+                exp.innerText = "Light is directly above. Auxin is distributed evenly and diffuses down the stem to stimulate equal growth.";
+                
+                dots.forEach((dot, i) => {
+                    const side = i % 2 === 0 ? 85 + Math.random()*10 : 105 + Math.random()*10;
+                    const height = 50 + Math.random() * 50;
+                    dot.setAttribute('cx', side);
+                    dot.setAttribute('cy', height);
+                });
+            } else {
+                sun.style.left = '330px';
+                sun.style.top = '100px';
+                stem.setAttribute('d', 'M100,250 Q100,150 140,70');
+                tip.setAttribute('cx', '140');
+                tip.setAttribute('cy', '70');
+                exp.innerText = "Light from the side! Auxin diffuses away from light to the SHADED side. Cells there elongate, bending the shoot TOWARDS light.";
+
+                dots.forEach((dot, i) => {
+                    const side = 85 + Math.random()*25;
+                    const height = 70 + Math.random() * 60;
+                    dot.setAttribute('cx', side);
+                    dot.setAttribute('cy', height);
+                });
+            }
+        }
+
+        function simulateGravity(state) {
+            const container = document.getElementById('plant-container');
+            const shoot = document.getElementById('grav-shoot');
+            const root = document.getElementById('grav-root');
+            const dots = document.querySelectorAll('.grav-auxin-dot');
+            const exp = document.getElementById('gravity-explanation');
+            const b1 = document.getElementById('btn-upright');
+            const b2 = document.getElementById('btn-horizontal');
+
+            if (state === 'upright') {
+                container.style.transform = 'translate(100, 100) rotate(0deg)';
+                shoot.setAttribute('d', 'M0,-10 L0,-70');
+                root.setAttribute('d', 'M0,10 L0,70');
+                exp.innerText = "The plant is growing normally. Gravity is acting vertically.";
+                b1.className = "px-4 py-2 bg-emerald-600 text-white rounded-lg shadow-sm transition hover:bg-emerald-700";
+                b2.className = "px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm transition hover:bg-emerald-50";
+
+                dots.forEach((dot, i) => {
+                    const isShoot = i < 15;
+                    const x = -4 + Math.random() * 8;
+                    const y = isShoot ? -60 + Math.random() * 20 : 60 - Math.random() * 20;
+                    dot.setAttribute('cx', x);
+                    dot.setAttribute('cy', y);
+                });
+            } else {
+                container.style.transform = 'translate(100, 100) rotate(90deg)';
+                shoot.setAttribute('d', 'M0,-10 Q-20,-10 -30,-60');
+                root.setAttribute('d', 'M0,10 Q20,10 30,60');
+                exp.innerText = "Horizontal! Auxin settles on the LOWER side. High auxin stimulates shoot growth (bends UP) but inhibits root growth (bends DOWN).";
+                b2.className = "px-4 py-2 bg-emerald-600 text-white rounded-lg shadow-sm transition hover:bg-emerald-700";
+                b1.className = "px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm transition hover:bg-emerald-50";
+
+                dots.forEach((dot, i) => {
+                    // Sink to the bottom (left side in rotated view)
+                    const isShoot = i < 15;
+                    const x = isShoot ? -2 + Math.random() * 8 : 2 - Math.random() * 8;
+                    const y = isShoot ? -40 + Math.random() * 20 : 40 - Math.random() * 20;
+                    dot.setAttribute('cx', x);
+                    dot.setAttribute('cy', y);
+                });
+            }
+        }
+
+        function calcMean() {
+            const l1 = parseFloat(document.getElementById('l1').value) || 0;
+            const l2 = parseFloat(document.getElementById('l2').value) || 0;
+            const l3 = parseFloat(document.getElementById('l3').value) || 0;
+            const d1 = parseFloat(document.getElementById('d1').value) || 0;
+            const d2 = parseFloat(document.getElementById('d2').value) || 0;
+            const d3 = parseFloat(document.getElementById('d3').value) || 0;
+
+            document.getElementById('mean-light').innerText = ((l1+l2+l3)/3).toFixed(1);
+            document.getElementById('mean-dark').innerText = ((d1+d2+d3)/3).toFixed(1);
+        }
+
+        function setStage(n) {
+            selectedStage = n;
+            document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('bg-emerald-600', 'text-white'));
+            document.getElementById(`btn-s${n}`).classList.add('bg-emerald-600', 'text-white');
+        }
+
+        function markTropismMatching() {
+            const m1 = document.getElementById('match1').value;
+            const m2 = document.getElementById('match2').value;
+            const m3 = document.getElementById('match3').value;
+            const m4 = document.getElementById('match4').value;
+            const fb = document.getElementById('fb-match');
+
+            let correct = 0;
+            if (m1 === 'pos') correct++;
+            if (m2 === 'neg') correct++;
+            if (m3 === 'photo') correct++;
+            if (m4 === 'geo') correct++;
+
+            fb.classList.remove('hidden');
+            if (correct === 4) {
+                fb.className = "mt-4 p-4 rounded-lg bg-green-100 text-green-800 border border-green-200 font-bold";
+                fb.innerText = "Excellent! All fundamentals matched correctly.";
+            } else {
+                fb.className = "mt-4 p-4 rounded-lg bg-yellow-100 text-yellow-800 border border-yellow-200";
+                fb.innerText = `You matched ${correct} out of 4 correct. Review the definitions and try again!`;
+            }
+        }
+
+        function markQuestion(num) {
+            const fb = document.getElementById(`fb${num}`);
+            fb.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+            
+            let isCorrect = false;
+            let message = "";
+
+            if (num === 1) {
+                const val = document.getElementById('ans1').value.toLowerCase();
+                if (val.includes('gravity') || val.includes('geotropism') || val.includes('anchor') || val.includes('water')) {
+                    isCorrect = true;
+                    message = "Correct! Roots grow down towards gravity (positive geotropism) to anchor the plant and absorb water.";
+                } else {
+                    message = "Not quite. Think about gravity and what the roots need to find in the soil.";
+                }
+            } else if (num === 2) {
+                const val = document.getElementById('ans2').value.toLowerCase();
+                if (val.includes('straight') || val.includes('up') || val.includes('evenly')) {
+                    isCorrect = true;
+                    message = "Correct! The shoot grows straight up because auxin is distributed evenly when light is directly above.";
+                } else {
+                    message = "Think about where the auxin goes if the light is even on all sides.";
+                }
+            } else if (num === 3) {
+                if (selectedStage === 3) {
+                    isCorrect = true;
+                    message = "Correct! Stage 3 shows the highest peak concentration of ethene.";
+                } else {
+                    message = "Look at the peak of the line on the graph.";
+                }
+            } else if (num === 4) {
+                const val = document.getElementById('ans4').value.toLowerCase();
+                if (val.includes('repeat') || val.includes('more')) {
+                    isCorrect = true;
+                    message = "Correct! Repeating the experiment is the standard way to identify anomalies.";
+                } else {
+                    message = "What do scientists do to ensure results are reliable and check for errors?";
+                }
+            } else if (num === 5) {
+                const val = document.getElementById('ans5').value.toLowerCase();
+                if (val.includes('germinate') || val.includes('sooner') || val.includes('longer') || val.includes('yield')) {
+                    isCorrect = true;
+                    message = "Correct! Seeds germinate sooner, leading to a longer growing season and higher yield.";
+                } else {
+                    message = "Think about seed dormancy and the length of the growing season.";
+                }
+            }
+
+            fb.classList.add('hidden'); // Reset
+            void fb.offsetWidth; // Trigger reflow
+            fb.classList.remove('hidden');
+            fb.classList.add(isCorrect ? 'bg-green-100' : 'bg-red-100', isCorrect ? 'text-green-800' : 'text-red-800');
+            fb.innerText = message;
+        }
+
+        function markRPQuestion(num) {
+            const fb = document.getElementById(`fb-rp${num}`);
+            fb.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+            let isCorrect = false;
+            let message = "";
+
+            if (num === 1) {
+                const ind = document.getElementById('ans-rp1-i').value.toLowerCase();
+                const dep = document.getElementById('ans-rp1-d').value.toLowerCase();
+                const con = document.getElementById('ans-rp1-c').value.toLowerCase();
+                
+                const indOk = ind.includes('light') || ind.includes('intensity') || ind.includes('direction');
+                const depOk = dep.includes('height') || dep.includes('length') || dep.includes('growth');
+                const conOk = con.includes('seed') || con.includes('water') || con.includes('temp');
+
+                if (indOk && depOk && conOk) {
+                    isCorrect = true;
+                    message = "Correct! Independent: Light. Dependent: Growth/Height. Controls: Water, Seed type, Temp.";
+                } else {
+                    message = "Check your variables. Ind = what you change, Dep = what you measure.";
+                }
+            } else if (num === 2) {
+                const val = document.getElementById('ans-rp2').value.toLowerCase();
+                if (val.includes('anomaly') || val.includes('mean') || val.includes('genetic') || val.includes('variation') || val.includes('reliable')) {
+                    isCorrect = true;
+                    message = "Correct! It reduces the effect of anomalies and accounts for genetic variation, allowing a more reliable mean to be calculated.";
+                } else {
+                    message = "Why do we always do things more than once in science?";
+                }
+            } else if (num === 3) {
+                const p = document.getElementById('ans-rp3-p').value.toLowerCase();
+                const a = document.getElementById('ans-rp3-a').value.toLowerCase();
+                const pOk = p.includes('mm') || p.includes('millimeter') || p.includes('scale');
+                const aOk = a.includes('repeat') || a.includes('mean');
+                
+                if (pOk && aOk) {
+                    isCorrect = true;
+                    message = "Correct! Precision: Use mm scale. Accuracy: Repeat and calculate mean.";
+                } else {
+                    message = "Precision relates to the equipment; Accuracy relates to the method/repetition.";
+                }
+            } else if (num === 4) {
+                const val = document.getElementById('ans-rp4').value.toLowerCase();
+                if (val.includes('auxin') && (val.includes('shaded') || val.includes('dark')) && (val.includes('elongate') || val.includes('faster'))) {
+                    isCorrect = true;
+                    message = "Correct! Auxin moves to the shaded side, causing cells there to elongate faster, bending the shoot toward light.";
+                } else {
+                    message = "Explain the movement of auxin and the effect on cell growth.";
+                }
+            }
+
+            fb.classList.remove('hidden');
+            fb.classList.add(isCorrect ? 'bg-green-100' : 'bg-red-100', isCorrect ? 'text-green-800' : 'text-red-800');
+            fb.innerText = message;
+        }
+
+        function markGeoQuestion(num) {
+            const fb = document.getElementById(`fb-g${num}`);
+            fb.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+            let isCorrect = false;
+            let message = "";
+
+            if (num === 1) {
+                const val = document.getElementById('ans-g1').value;
+                if (val === 'down') {
+                    isCorrect = true;
+                    message = "Correct! All roots will grow downwards regardless of their orientation due to positive geotropism.";
+                } else {
+                    message = "Incorrect. Think about what happens when a root is placed horizontally or pointing up—gravity still acts on it.";
+                }
+            } else if (num === 2) {
+                const val = document.getElementById('ans-g2').value.toLowerCase();
+                if (val.includes('gravity') || val.includes('geotropism') || val.includes('auxin')) {
+                    isCorrect = true;
+                    message = "Correct! The growth is a response to gravity (Geotropism), mediated by auxin settling on the lower side.";
+                } else {
+                    message = "What force is acting on the roots? What hormone controls the response?";
+                }
+            } else if (num === 3) {
+                const val = document.getElementById('ans-g3').value.toLowerCase();
+                const points = [];
+                if (val.includes('anchor') || val.includes('firm')) points.push("Anchoring the plant");
+                if (val.includes('water') || val.includes('ion') || val.includes('mineral') || val.includes('soil')) points.push("Absorbing water/minerals");
+                
+                if (points.length >= 2) {
+                    isCorrect = true;
+                    message = `Excellent! You correctly identified: ${points.join(' and ')}.`;
+                } else if (points.length === 1) {
+                    message = `Partially correct. You mentioned ${points[0]}. Can you think of another reason? (Hint: stability and nutrition).`;
+                } else {
+                    message = "Not quite. Think about why a plant needs to be stuck in the ground and what it finds there.";
+                }
+            }
+
+            fb.classList.remove('hidden');
+            fb.classList.add(isCorrect ? 'bg-green-100' : 'bg-red-100', isCorrect ? 'text-green-800' : 'text-red-800');
+            fb.innerText = message;
+        }
+
+        // Initialize view
+        window.onload = () => {
+            updateAuxin('top');
+            simulateGravity('upright');
+            calcMean();
+        };
+    </script>
+</body>
+</html>
